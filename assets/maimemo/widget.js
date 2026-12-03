@@ -94,9 +94,28 @@
   function initialize(widget) {
     if (initialized.has(widget)) return;
     initialized.add(widget);
-    load(widget.dataset.api)
-      .then(data => render(widget, data))
-      .catch(() => { widget.textContent = '背词记录暂不可用'; })
+    const url = widget.dataset.api;
+    const key = 'maimemo:summary:v1:' + url;
+    const studyDay = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(Date.now() - 4 * 3600000);
+    let shown = false;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (valid(saved) && saved.date === studyDay && saved.updatedAt) {
+        render(widget, saved);
+        widget.removeAttribute('aria-busy');
+        shown = true;
+      }
+    } catch { /* Storage may be unavailable in private browsing. */ }
+    load(url)
+      .then(data => {
+        render(widget, data);
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
+      })
+      .catch(() => {
+        if (!shown) widget.textContent = '背词记录暂不可用';
+      })
       .finally(() => { widget.removeAttribute('aria-busy'); });
   }
 
