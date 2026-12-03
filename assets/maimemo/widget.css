@@ -1,0 +1,50 @@
+.maimemo-widget {
+  --maimemo-accent: var(--theme, #218157);
+  --maimemo-muted: var(--text-p2, inherit);
+  --maimemo-track: var(--block, #8882);
+  min-width: 0;
+  line-height: 1.4;
+}
+.maimemo-widget .maimemo-heading,
+.maimemo-widget .maimemo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+.maimemo-widget .maimemo-heading { font-size: .8rem; }
+.maimemo-widget .maimemo-streak { background: var(--maimemo-track); padding: .15rem .45rem; border-radius: 1rem; white-space: nowrap; }
+.maimemo-widget .maimemo-count { display: flex; align-items: baseline; gap: .38rem; margin: .2rem 0; }
+.maimemo-widget .maimemo-count strong { font-size: 1.8rem; font-weight: 760; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.maimemo-widget .maimemo-progress {
+  appearance: none;
+  width: 100%;
+  height: .32rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--maimemo-track);
+  accent-color: var(--maimemo-accent);
+}
+.maimemo-widget .maimemo-progress::-webkit-progress-bar { background: var(--maimemo-track); }
+.maimemo-widget .maimemo-progress::-webkit-progress-value { background: var(--maimemo-accent); }
+.maimemo-widget .maimemo-progress::-moz-progress-bar { background: var(--maimemo-accent); }
+.maimemo-widget .maimemo-caption { margin-top: .6rem; }
+.maimemo-widget .maimemo-count span,
+.maimemo-widget .maimemo-caption,
+.maimemo-widget .maimemo-updated,
+.maimemo-widget .maimemo-date { color: var(--maimemo-muted); font-size: .73rem; }
+.maimemo-widget .maimemo-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .3rem;
+  padding: 0;
+  margin: .35rem 0 .35rem;
+  list-style: none;
+}
+.maimemo-widget .maimemo-day { padding: 0; margin: 0; text-align: center; list-style: none; }
+.maimemo-widget .maimemo-plot { display: flex; align-items: flex-end; justify-content: center; height: 2.15rem; border-bottom: 1px solid var(--maimemo-track); }
+.maimemo-widget .maimemo-bar { width: 68%; max-width: 1.2rem; height: var(--maimemo-height); min-height: 3px; background: var(--maimemo-accent); border-radius: .2rem .2rem 0 0; }
+.maimemo-widget .maimemo-missing { background: var(--maimemo-track); }
+.maimemo-widget .maimemo-updated { display: block; }
+.maimemo-widget .maimemo-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
